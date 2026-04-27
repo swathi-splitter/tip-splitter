@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tip Splitter 💰</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 320px;
+            margin: auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        input {
+            margin: 10px;
+            padding: 10px;
+            width: 90%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .bill {
+            background-color: #d4edda;
+        }
+
+        .tip {
+            background-color: #fff3cd;
+        }
+
+        .people {
+            background-color: #d1ecf1;
+        }
+
+        input:focus {
+            outline: none;
+            border: 2px solid #4facfe;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💰 Tip Splitter</h2>
+
+    <input type="number" id="bill" class="bill" placeholder="Total Bill 💵">
+    <input type="number" id="tip" class="tip" placeholder="Tip Amount ₹ 😊">
+    <input type="number" id="people" class="people" placeholder="People 👥">
+
+    <button onclick="calculate()">Calculate 🚀</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let bill = parseFloat(document.getElementById("bill").value);
+    let tip = parseFloat(document.getElementById("tip").value);
+    let people = parseInt(document.getElementById("people").value);
+
+    if (!bill || !tip || !people || people <= 0) {
+        document.getElementById("result").innerHTML = "❌ Enter valid values!";
+        return;
+    }
+
+    let total = bill + tip;
+    let perPerson = total / people;
+
+    document.getElementById("result").innerHTML = `
+        💵 Bill: ₹ ${bill.toFixed(2)} <br>
+        😊 Tip: ₹ ${tip.toFixed(2)} <br>
+        💰 Total (Bill + Tip): ₹ ${total.toFixed(2)} <br>
+        👥 Per Person: ₹ ${perPerson.toFixed(2)} <br><br>
+        🎉 Thank you for using our app! ❤️
+    `;
+}
+</script>
+
+</body>
+</html>
